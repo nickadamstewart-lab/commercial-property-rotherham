@@ -123,6 +123,14 @@ section.band{padding-block:72px}
 .card:hover{border-color:var(--ink-3)}
 .plate{position:relative;aspect-ratio:16/10;max-width:100%;background:var(--sunk);display:grid;place-items:center;overflow:hidden;color:var(--ink-2)}
 .plate svg.draw{width:62%;height:auto}
+.plate>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.plate.photo::after{display:none}
+.thumbs button{flex:none;width:96px;aspect-ratio:4/3;padding:0;border:2px solid transparent;border-radius:4px;overflow:hidden;cursor:pointer;background:var(--sunk)}
+.thumbs button img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs button[aria-current="true"]{border-color:var(--board)}
+.gal-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:22px;cursor:pointer}
+.gal-nav.prev{left:12px}.gal-nav.next{right:12px}
+.gal-count{position:absolute;right:12px;bottom:12px;z-index:3;background:rgba(0,0,0,.6);color:#fff;font:500 12px var(--mono);padding:4px 8px;border-radius:3px}
 .plate::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:24px 24px;opacity:.55;pointer-events:none;mix-blend-mode:multiply}
 .boardtag{position:absolute;left:14px;top:14px;z-index:2;font:900 15px/1 var(--display);font-stretch:70%;letter-spacing:.06em;text-transform:uppercase;padding:8px 10px 7px;border-radius:3px;background:var(--board);color:var(--board-ink);box-shadow:0 2px 0 rgba(0,0,0,.25)}
 .boardtag.let{background:var(--ink);color:var(--paper)}
@@ -577,6 +585,8 @@ var PROPS=[
  location:"Norfolk Row runs off Fargate in the heart of Sheffield city centre, next to the Cathedral.",
  transport:[["Cathedral tram stop","0.08 mi"],["Castle Square tram stop","0.16 mi"],["City Hall tram stop","0.17 mi"]]}
 ];
+var PHOTOS={"8153":7,"5781":8,"7502":8,"4254":6,"2546":8,"5360":8,"791180":8,"788982":7,"788308":8,"787947":8,"786175":6,"784370":8,"779597":5,"770548":8,"754392":4,"754821":5,"754831":8,"754865":8,"754829":6,"754377":6,"745393":8,"742968":7,"736684":5};
+PROPS.forEach(function(p){p.photos=PHOTOS[p.id]||0});
 var FEATURED=["754392","8153","787947"];
 
 var SERVICES=[
@@ -612,12 +622,14 @@ function toggleSave(id){var i=shortlist.indexOf(id);if(i>-1)shortlist.splice(i,1
 function updateCount(){$("#slCount").textContent=shortlist.length}
 function toast(msg){var t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.textContent=msg;document.body.appendChild(t);setTimeout(function(){t.remove()},2200)}
 function drawUse(k){return '<svg class="draw" viewBox="0 0 120 80" aria-hidden="true"><use href="#d-'+k+'"/></svg>'}
+function photo(p,n,lazy){return '<img src="img/'+p.id+'/'+n+'.jpg" alt="'+esc(p.address)+(n>1?', photo '+n:'')+'"'+(lazy?' loading="lazy"':'')+' decoding="async">'}
+function plateInner(p,lazy){return p.photos?photo(p,1,lazy):drawUse(p.draw)}
 function boardTag(p){return '<span class="boardtag'+(p.tenure==="let"?" let":"")+(p.status?" done-tag":"")+'">'+(p.status||(p.tenure==="let"?"To let":"For sale"))+'</span>'}
 function heartBtn(p){var s=isSaved(p.id);return '<button class="heart" data-save="'+p.id+'" aria-pressed="'+s+'" aria-label="'+(s?"Remove from":"Add to")+' shortlist"><svg><use href="#i-heart"/></svg></button>'}
 
 function card(p){
   return '<article class="card">'+
-   '<div class="plate">'+boardTag(p)+drawUse(p.draw)+'</div>'+heartBtn(p)+
+   '<div class="plate'+(p.photos?' photo':'')+'">'+boardTag(p)+plateInner(p,true)+'</div>'+heartBtn(p)+
    '<div class="card-body"><span class="card-type">'+p.type.join(" · ")+' · '+esc(p.area)+'</span>'+
    '<h3><a href="#p-'+p.id+'">'+esc(p.title)+'</a></h3>'+
    '<p class="card-addr">'+esc(p.address)+', '+esc(p.town)+' '+p.postcode+'</p>'+
@@ -764,8 +776,8 @@ function vDetail(p){
   var mapQ=encodeURIComponent(p.address+", "+p.town+" "+p.postcode);
   return '<section class="page-head" style="padding-block:20px"><div class="wrap"><p class="crumbs" style="margin:0"><a href="#home">Home</a> / <a href="#properties">Properties</a> / <span class="num">Ref '+p.id+'</span></p></div></section>'+
   '<div class="wrap detail"><div style="min-width:0">'+
-   '<div class="plate">'+boardTag(p)+drawUse(p.draw)+'</div>'+
-   (p.photos?'<div class="thumbs" aria-label="Photo gallery">'+Array.from({length:Math.min(p.photos,6)},function(_,i){return '<div>'+(i+1)+'/'+p.photos+'</div>'}).join("")+'</div>':'')+
+   '<div class="plate'+(p.photos?' photo':'')+'" id="gal" data-n="1" data-max="'+p.photos+'" data-id="'+p.id+'">'+boardTag(p)+plateInner(p,false)+(p.photos>1?'<button class="gal-nav prev" type="button" data-gal="-1" aria-label="Previous photo">‹</button><button class="gal-nav next" type="button" data-gal="1" aria-label="Next photo">›</button><span class="gal-count" id="galCount">1 / '+p.photos+'</span>':'')+'</div>'+
+   (p.photos>1?'<div class="thumbs" aria-label="Photo gallery">'+Array.from({length:p.photos},function(_,i){return '<button type="button" data-thumb="'+(i+1)+'" aria-label="Show photo '+(i+1)+'" aria-current="'+(i===0)+'"><img src="img/'+p.id+'/'+(i+1)+'.jpg" alt="" loading="lazy"></button>'}).join("")+'</div>':'')+
    '<div class="d-title"><span class="card-type">'+p.type.join(" · ")+' · '+(p.status||(p.tenure==="let"?"To let":"For sale"))+' · Ref '+p.id+'</span><h1>'+esc(p.title)+'</h1><p class="addr">'+esc(p.address)+', '+esc(p.town)+' <span class="num">'+p.postcode+'</span></p></div>'+
    '<div class="keyfacts">'+
     '<div class="kf"><span class="eyebrow">'+(p.tenure==="let"?"Rent":"Price")+'</span><b>'+priceMain(p)+'</b><small>'+esc(p.tenure==="let"?"+ VAT · "+gbp(pa(p))+" pa":(p.priceQual||""))+'</small></div>'+
@@ -872,6 +884,8 @@ window.addEventListener("hashchange",route);
 
 /* ---------- global events ---------- */
 document.addEventListener("click",function(e){
+  var g=e.target.closest("[data-gal],[data-thumb]");
+  if(g){var gal=$("#gal"),max=+gal.dataset.max,n=+gal.dataset.n;n=g.dataset.thumb?+g.dataset.thumb:((n-1+ +g.dataset.gal+max)%max)+1;gal.dataset.n=n;gal.querySelector("img").src="img/"+gal.dataset.id+"/"+n+".jpg";$("#galCount").textContent=n+" / "+max;document.querySelectorAll("[data-thumb]").forEach(function(b){b.setAttribute("aria-current",+b.dataset.thumb===n)});return}
   var t=e.target.closest("[data-save],[data-save-wide],[data-copy],[data-type],[data-topic],[data-chip],[data-clear],#f-reset,#fToggle,#menuBtn,[data-scroll],#slLink");
   if(!t)return;
   if(t.dataset.save){e.preventDefault();var on=toggleSave(t.dataset.save);t.setAttribute("aria-pressed",on);t.setAttribute("aria-label",(on?"Remove from":"Add to")+" shortlist");toast(on?"Added to shortlist":"Removed from shortlist");if($("#results")&&F.saved)renderResults();return}
