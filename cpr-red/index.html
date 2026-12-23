@@ -126,6 +126,7 @@ section.band{padding-block:72px}
 .plate::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:24px 24px;opacity:.55;pointer-events:none;mix-blend-mode:multiply}
 .boardtag{position:absolute;left:14px;top:14px;z-index:2;font:900 15px/1 var(--display);font-stretch:70%;letter-spacing:.06em;text-transform:uppercase;padding:8px 10px 7px;border-radius:3px;background:var(--board);color:var(--board-ink);box-shadow:0 2px 0 rgba(0,0,0,.25)}
 .boardtag.let{background:var(--ink);color:var(--paper)}
+.boardtag.done-tag{background:var(--paper);color:var(--ink);border:1.5px solid var(--ink)}
 .heart{position:absolute;right:12px;top:12px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.18)}
 .heart svg{width:20px;height:20px}
 .heart[aria-pressed="true"]{color:#D2433A}
@@ -344,7 +345,7 @@ footer a{color:inherit}
         <li><a href="#contact">Contact</a></li>
       </ul></div>
       <div><h4>Office</h4>
-        <p style="opacity:.85">Suite 7, Riverside Business Exchange<br>1 Phoenix Riverside, Sheffield Road<br>Rotherham S60 1FL</p>
+        <p style="opacity:.85">Suite 1, Unit 3, Bessemer Business Park<br>Bessemer Way<br>Rotherham S60 1EN</p>
         <p class="num" style="margin-top:10px">01709 721706<br>info@cprotherham.com</p>
       </div>
     </div>
@@ -361,28 +362,70 @@ footer a{color:inherit}
 var PHONE="01709 721706", EMAIL="info@cprotherham.com";
 
 var PROPS=[
-{id:"4254",type:["Office"],tenure:"let",draw:"office",
- title:"First-floor office suite in a managed town-centre building",
- address:"Suites 401–403, Rise House, 18 High Street",area:"Rotherham town centre",town:"Rotherham",postcode:"S60 1PP",
- rent:950,rentNote:"Inclusive of light, heat, power and wifi",sqft:887,m2:82.41,rv:6300,rvNote:"Assessment covers the whole building",
- lease:"New lease",epc:[{label:"Suites",rating:56,band:"C"}],photos:6,
- summary:"Three connecting rooms on the first floor of Rise House, a managed business centre with a café downstairs and lift access to every floor. One monthly figure covers light, heat, power and wifi, so running costs are easy to plan.",
- features:["Passenger lift","Secure intercom entry","LED lighting","Central heating","Suspended ceilings","Carpets and window blinds","Perimeter trunking to parts","Café on the ground floor"],
- accom:[["First floor suite (three rooms)",887,82.41]],
- location:"Rise House fronts High Street with views down Church Street to Rotherham Minster. The pedestrianised centre, shops and cafés are a short walk away, and cars reach the building from the top of High Street.",
- transport:[["Wellgate / Doncaster Gate bus stop","0.06 mi"],["Corporation St / Market St bus stop","0.07 mi"],["Rotherham Central station","0.22 mi"],["Meadowhall station","2.51 mi"]],
- services:"Mains electricity, water and drainage are understood to be connected."},
-{id:"5360",type:["Office","Retail"],tenure:"let",draw:"retail",
- title:"Ground-floor showroom or offices with rear parking",
- address:"15 High Street",area:"Rotherham town centre",town:"Rotherham",postcode:"S60 1PT",
- rent:1000,rentNote:"Initial rent",sqft:854,m2:79.34,rv:13500,lease:"New lease",epc:[{label:"Premises",rating:99,band:"D"}],photos:8,
- summary:"A prominent ground floor on High Street that works equally well as a professional office or a retail showroom. It has a reception, a meeting room and three private offices, with a kitchenette at the back opening onto the car park.",
- features:["Reception area","Meeting room plus three private offices","Rear car park","Kitchenette and WCs","Electric security shutter","Gas central heating","Glazed partitioning","Carpeted throughout"],
- accom:[["Ground floor (net internal)",854,79.34]],
- location:"On High Street in the town centre, next to the newly landscaped Snail Hill Pocket Park. Cafés, bars, restaurants and shops are all within a few minutes' walk.",
- transport:[["Wellgate / Doncaster Gate bus stop","0.06 mi"],["Corporation St / Market St bus stop","0.07 mi"],["Rotherham Central station","0.23 mi"],["Meadowhall station","2.51 mi"]],
- services:"Mains gas, electricity, water and drainage are understood to be connected."},
-{id:"5781",type:["Retail"],tenure:"sale",draw:"retail",
+{id:"8153",type:["Retail"],tenure:"sale",draw:"retail",
+ title:"Former antique showroom and stores in Parkgate",
+ address:"94a Broad Street, Parkgate",area:"Parkgate",town:"Rotherham",postcode:"S62 6EQ",
+ price:130000,priceQual:"Offers in the region of",sqft:1053,rv:null,tenureDetail:"Freehold",
+ epc:[{label:"Premises",band:"D"}],
+ summary:"A freehold showroom with stores on Broad Street in Parkgate, last used as an antique showroom. It falls within use class E, so it suits a wide range of retail, showroom and service uses.",
+ features:["Freehold","Showroom with stores","Use class E","Broad Street frontage","Close to Parkgate Shopping Park"],
+ location:"On Broad Street in Parkgate, about two miles north of Rotherham town centre, close to Parkgate Shopping Park and the A633.",
+ transport:[["Rotherham Central station","1.52 mi"],["Swinton station","2.86 mi"],["Meadowhall South / Tinsley tram","3.61 mi"]]},
+{id:"791180",type:["Retail"],tenure:"let",draw:"retail",
+ title:"Ground-floor shop in College Walk Shopping Centre",
+ address:"Unit 16, College Walk Shopping Centre",area:"Rotherham town centre",town:"Rotherham",postcode:"S60 1QB",
+ rent:15000,lease:"New FRI lease",sqft:1571,rv:null,
+ epc:[{label:"Premises",band:"D"}],
+ summary:"A ground-floor retail unit inside the covered College Walk Shopping Centre, in the middle of Rotherham town centre and close to the bus interchange.",
+ features:["Covered shopping centre","Ground-floor sales","Use class E","Full repairing and insuring lease","Near the bus interchange"],
+ location:"College Walk is a covered shopping centre in Rotherham town centre, a few minutes' walk from the bus interchange and Rotherham Central station.",
+ transport:[["Rotherham Central station","0.19 mi"],["Meadowhall South / Tinsley tram","2.40 mi"],["Meadowhall station","2.65 mi"]]},
+{id:"788982",type:["Industrial","Retail"],tenure:"let",draw:"industrial",
+ title:"Trade counter unit with forecourt parking",
+ address:"Unit 19, Alexandra Centre, Rail Mill Way, Parkgate",area:"Parkgate",town:"Rotherham",postcode:"S62 6JE",
+ rent:950,lease:"New FRI lease",sqft:1200,rv:null,serviceCharge:"£580",
+ epc:[{label:"Unit",band:"D"}],
+ summary:"A trade counter unit on the Alexandra Centre in Parkgate. It has an open-plan sales area behind a roller shutter, a reception, a kitchenette and parking on the forecourt.",
+ features:["Open-plan trade or retail area","Roller shutter access","Entrance reception","Kitchenette","Forecourt parking","Use class B2"],
+ location:"The Alexandra Centre is on Rail Mill Way in Parkgate, an established trade and retail area north of Rotherham town centre.",
+ transport:[["Rotherham Central station","1.28 mi"],["Swinton station","3.09 mi"],["Meadowhall South / Tinsley tram","3.44 mi"]]},
+{id:"788308",type:["Office"],tenure:"sale",draw:"office",
+ title:"Freehold mid-terrace office near the town centre",
+ address:"18 Percy Street",area:"Rotherham town centre",town:"Rotherham",postcode:"S65 1ED",
+ price:130000,priceQual:"Asking price",sqft:784,rv:null,tenureDetail:"Freehold",
+ epc:[{label:"Building",band:"E"}],
+ summary:"A freehold mid-terrace office building a short walk from Rotherham town centre, with open-plan and partitioned office space, a kitchen, storage and a basement. The bay window has recently been replaced and a new boiler fitted, and there is parking at the rear.",
+ features:["Freehold","Open-plan and partitioned offices","Kitchen","Basement and storage","Central heating, new boiler","Replaced bay window","Parking to the rear"],
+ location:"Percy Street is in an established mixed-use area on the edge of Rotherham town centre.",
+ transport:[["Rotherham Central station","0.34 mi"],["Meadowhall South / Tinsley tram","2.48 mi"],["Meadowhall station","2.75 mi"]]},
+{id:"787947",type:["Office"],tenure:"sale",draw:"office",
+ title:"Detached stone office on a Moorgate corner",
+ address:"5 South Terrace, Moorgate Street",area:"Moorgate",town:"Rotherham",postcode:"S60 2EU",
+ price:175000,priceQual:"Offers in the region of",sqft:1761,rv:null,tenureDetail:"Freehold",
+ epc:[{label:"Building",band:"G"}],
+ summary:"A freehold, detached stone-built office on a prominent corner where South Terrace meets Grove Road in Moorgate. The ground floor is open plan, with cellular offices on the first floor.",
+ features:["Freehold","Detached stone building","Corner position on Grove Road","Open-plan ground floor","Cellular first-floor offices","Use class E"],
+ location:"Moorgate is Rotherham's established professional quarter, just south of the town centre.",
+ transport:[["Rotherham Central station","0.38 mi"],["Meadowhall South / Tinsley tram","2.27 mi"],["Meadowhall station","2.56 mi"]]},
+{id:"786175",type:["Office"],tenure:"let",draw:"office",
+ title:"Self-contained two-storey offices with four parking spaces",
+ address:"Suite 2, Unit 3, Bessemer Business Park, Bessemer Way",area:"Bessemer Park",town:"Rotherham",postcode:"S60 1EN",
+ rent:695,rentNote:"Inclusive terms",lease:"New lease",sqft:386,rv:null,
+ epc:[{label:"Suite",band:"D"}],
+ summary:"Self-contained offices over two floors on Bessemer Business Park, let on an inclusive basis with four parking spaces. The space is open plan with good natural light.",
+ features:["Self-contained, two storeys","Four parking spaces","Inclusive rent","Open plan","Central heating","Good natural light"],
+ location:"Bessemer Business Park sits off Sheffield Road between Rotherham town centre and Meadowhall, with quick access to M1 junction 34.",
+ transport:[["Rotherham Central station","0.94 mi"],["Meadowhall South / Tinsley tram","1.36 mi"],["Meadowhall station","1.68 mi"]]},
+{id:"784370",type:["Retail"],tenure:"let",status:"Let agreed",draw:"retail",
+ title:"Ground-floor shop with a prominent frontage",
+ address:"Unit 1, College Walk Shopping Centre, Frederick Street",area:"Rotherham town centre",town:"Rotherham",postcode:"S60 1QB",
+ rent:695,lease:"New FRI lease",sqft:1072,rv:null,
+ epc:[{label:"Premises",band:"E"}],
+ summary:"An open-plan, air-conditioned ground-floor shop with a prominent frontage in College Walk Shopping Centre.",
+ features:["Prominent frontage","Open plan","Air conditioning","Good natural light","Use class E"],
+ location:"College Walk is a covered shopping centre on Frederick Street in Rotherham town centre.",
+ transport:[["Rotherham Central station","0.15 mi"],["Meadowhall South / Tinsley tram","2.36 mi"],["Meadowhall station","2.61 mi"]]},
+{id:"5781",type:["Retail"],tenure:"sale",status:"Sold STC",draw:"retail",
  title:"Freehold shop with warehouse, garage and a one-bed flat above",
  address:"82 & 82a Broad Street, Parkgate",area:"Parkgate",town:"Rotherham",postcode:"S62 6EQ",
  price:125000,priceQual:"Offers over",sqft:1657,m2:153.94,rv:3700,rvNote:"Listed as shop and premises",tenureDetail:"Freehold",
@@ -406,19 +449,135 @@ var PROPS=[
  location:"On Melton High Street in West Melton, a mixed area of light industry and housing north-east of Rotherham. Wath upon Dearne town centre is about a mile east.",
  transport:[["Nearest bus stops","0.05 mi"],["Bolton-on-Dearne station","2.25 mi"],["Wombwell station","2.49 mi"]],
  services:"Mains electricity, water and drainage are understood to be connected."},
+{id:"779597",type:["Industrial"],tenure:"let",draw:"industrial",
+ title:"Roadside industrial unit or trade counter",
+ address:"Unit 12, Hillside Court, Mangham Road, Barbot Hall Industrial Estate",area:"Barbot Hall",town:"Rotherham",postcode:"S61 4RP",
+ rent:1100,lease:"New FRI lease",sqft:1194,rv:null,available:"Available from 1 October 2026",
+ epc:[{label:"Unit",band:"C"}],
+ summary:"A roadside light industrial unit on a secure estate, suitable as a workshop or a trade counter. It has an office, a workshop or warehouse area and off-road parking.",
+ features:["Roadside position","Office plus workshop or warehouse","Off-road parking","Secure estate","Suits trade counter use","Use class B2"],
+ location:"Barbot Hall Industrial Estate is on Mangham Road, north-west of Rotherham town centre.",
+ transport:[["Rotherham Central station","0.95 mi"],["Meadowhall South / Tinsley tram","3.00 mi"],["Meadowhall station","3.17 mi"]]},
+{id:"770548",type:["Retail"],tenure:"sale",draw:"retail",
+ title:"Freehold retail building in an established parade",
+ address:"71–73 High Street, Wath-upon-Dearne",area:"Wath upon Dearne",town:"Rotherham",postcode:"S63 7QB",
+ price:120000,priceQual:"Guide price",sqft:1906,rv:null,tenureDetail:"Freehold",epc:null,epcNote:"Ask us for the EPC",
+ summary:"A freehold retail building in a long-established parade on Wath-upon-Dearne High Street, with use class E consent.",
+ features:["Freehold","Long-established retail parade","High Street position","Use class E"],
+ location:"On the High Street in Wath-upon-Dearne, a busy market town north of Rotherham.",
+ transport:[["Bolton-on-Dearne station","1.68 mi"],["Swinton station","1.90 mi"],["Mexborough station","2.37 mi"]]},
+{id:"4254",type:["Office"],tenure:"let",draw:"office",
+ title:"First-floor office suite in a managed town-centre building",
+ address:"Woodlands Suite (Suites 401–403), Rise House, 18 High Street",area:"Rotherham town centre",town:"Rotherham",postcode:"S60 1PP",
+ rent:950,rentNote:"Inclusive of light, heat, power and wifi",sqft:887,m2:82.41,rv:6300,rvNote:"Assessment covers the whole building",
+ lease:"New lease",epc:[{label:"Suites",rating:56,band:"C"}],photos:6,
+ summary:"Three connecting rooms on the first floor of Rise House, a managed business centre with a café downstairs and lift access to every floor. One monthly figure covers light, heat, power and wifi, so running costs are easy to plan.",
+ features:["Passenger lift","Secure intercom entry","LED lighting","Central heating","Suspended ceilings","Carpets and window blinds","Perimeter trunking to parts","Café on the ground floor"],
+ accom:[["First floor suite (three rooms)",887,82.41]],
+ location:"Rise House fronts High Street with views down Church Street to Rotherham Minster. The pedestrianised centre, shops and cafés are a short walk away, and cars reach the building from the top of High Street.",
+ transport:[["Wellgate / Doncaster Gate bus stop","0.06 mi"],["Corporation St / Market St bus stop","0.07 mi"],["Rotherham Central station","0.22 mi"],["Meadowhall station","2.51 mi"]],
+ services:"Mains electricity, water and drainage are understood to be connected."},
+{id:"754392",type:["Office"],tenure:"let",draw:"office",
+ title:"Brand-new ground-floor offices at the New York Stadium",
+ address:"Unit 4, New York Stadium, New York Way",area:"Rotherham town centre",town:"Rotherham",postcode:"S60 1FJ",
+ rent:3083,rentPa:37000,lease:"New lease",sqft:3369,m2:313.0,rv:null,rvNote:"Awaiting assessment",
+ epc:[{label:"Unit",rating:19,band:"A"}],
+ summary:"One of the last two commercial units at the New York Stadium development. The brand-new ground floor has floor-to-ceiling glazing, air conditioning and a flexible open-plan layout, with a rear store, kitchenette, WCs and ten parking spaces.",
+ features:["Brand-new space","Floor-to-ceiling glazed frontage","Air conditioning","10 parking spaces","Flexible open-plan layout","Rear store, kitchenette and WCs","Riverside access at the rear","EPC band A"],
+ accom:[["Ground floor (approx. gross internal)",3369,313.0]],
+ location:"The stadium site sits between Don Street, Main Street, New York Way and Centenary Way, on the edge of Rotherham town centre with quick access to M1 junctions 33 and 34.",
+ transport:[["Rotherham Central station","0.37 mi"],["Meadowhall South / Tinsley tram","1.99 mi"],["Meadowhall station","2.28 mi"]]},
+{id:"754821",type:["Retail"],tenure:"let",draw:"retail",
+ title:"Modern corner shop on Maltby High Street",
+ address:"50 High Street, Maltby",area:"Maltby",town:"Rotherham",postcode:"S66 8LA",
+ rent:550,lease:"New lease",sqft:345,rv:null,
+ epc:[{label:"Premises",band:"C"}],
+ summary:"A modern ground-floor retail unit on a corner plot where High Street meets Manor Road in the centre of Maltby.",
+ features:["Corner position","Ground-floor sales","Modern unit","Use class E"],
+ location:"At the junction of High Street and Manor Road in Maltby, east of Rotherham.",
+ transport:[["Conisbrough station","4.75 mi"]]},
+{id:"754831",type:["Retail"],tenure:"let",draw:"retail",
+ title:"Prime retail premises on Effingham Street",
+ address:"74 Effingham Street",area:"Rotherham town centre",town:"Rotherham",postcode:"S65 1AL",
+ rent:1250,lease:"New lease",sqft:1340,rv:null,epc:null,epcNote:"EPC available on request",
+ summary:"Retail premises in a prime pedestrian position on Effingham Street, close to the bus interchange and Rotherham College.",
+ features:["Prime pedestrian position","Near the bus interchange","Close to Rotherham College","Use class E"],
+ location:"Effingham Street is one of the main pedestrian shopping streets in Rotherham town centre.",
+ transport:[["Rotherham Central station","0.24 mi"],["Meadowhall South / Tinsley tram","2.44 mi"],["Meadowhall station","2.70 mi"]]},
+{id:"754865",type:["Office"],tenure:"let",draw:"office",
+ title:"Refurbished office building, whole or by floor",
+ address:"Trinity House, Denby Way, Hellaby",area:"Hellaby",town:"Rotherham",postcode:"S66 8HR",
+ rent:1896,lease:"New lease",sqft:null,rv:null,epc:null,epcNote:"EPC available on request",
+ summary:"A fully refurbished office building available as a whole or floor by floor. It stands on a prominent corner at the junction of Bawtry Road and Denby Way, at the entrance to Hellaby.",
+ features:["Fully refurbished","Let whole or by floor","Prominent corner position","Close to M18 junction 1","Use class E"],
+ location:"At the junction of Bawtry Road and Denby Way at the entrance to Hellaby, close to M18 junction 1.",
+ transport:[["Conisbrough station","4.27 mi"],["Mexborough station","4.77 mi"],["Swinton station","4.82 mi"]]},
+{id:"754829",type:["Retail"],tenure:"sale",draw:"retail",
+ title:"Freehold town-centre shop",
+ address:"2 Red Lion Yard",area:"Rotherham town centre",town:"Rotherham",postcode:"S60 1PN",
+ price:69950,priceQual:"Offers in the region of",sqft:929,rv:null,tenureDetail:"Freehold",epc:null,epcNote:"EPC available on request",
+ summary:"A freehold retail sales shop in the heart of Rotherham town centre. A rare chance to own a central shop outright.",
+ features:["Freehold","Retail sales shop","Town-centre position","Use class E"],
+ location:"Red Lion Yard is in the heart of Rotherham town centre.",
+ transport:[["Rotherham Central station","0.18 mi"],["Meadowhall South / Tinsley tram","2.36 mi"],["Meadowhall station","2.62 mi"]]},
+{id:"754377",type:["Office"],tenure:"let",draw:"office",
+ title:"Serviced office suite in Rise House",
+ address:"Sycamore Suite, Rise House, 18 High Street",area:"Rotherham town centre",town:"Rotherham",postcode:"S60 1PP",
+ rent:551,lease:"New lease",sqft:426,rv:null,epc:null,epcNote:"EPC available on request",
+ summary:"A smaller serviced suite in Rise House, the managed business centre on High Street with lift access, secure entry and a café on the ground floor.",
+ features:["Managed building","Passenger lift","Secure entry","Café on the ground floor","Use class E"],
+ location:"Rise House fronts High Street in the heart of Rotherham town centre, close to the Minster and the pedestrianised shopping streets.",
+ transport:[["Rotherham Central station","0.23 mi"],["Meadowhall South / Tinsley tram","2.32 mi"],["Meadowhall station","2.59 mi"]]},
 {id:"2546",type:["Office"],tenure:"sale",draw:"office",
  title:"Detached two-storey office building with 27 parking spaces",
  address:"Riverside Works, 9–12 Jessops Riverside, 800 Brightside Lane",area:"Sheffield (Meadowhall)",town:"Sheffield",postcode:"S9 2RX",
- price:975000,priceQual:"Asking price",sqft:10387,m2:964.98,rv:127000,rvNote:"Combined total of three assessments",tenureDetail:"Leasehold",
+ price:975000,priceQual:"Offers in the region of",sqft:10387,m2:964.98,rv:127000,rvNote:"Combined total of three assessments",tenureDetail:"Leasehold",
  epc:[{label:"Building",rating:29,band:"B"}],photos:13,
- summary:"A purpose-built brick office of around 20 years old on the Jessops Riverside development, a mile from M1 junction 34. Efficient floorplates wrap a central core, with raised floors, new air conditioning and a lift. It comes with 27 allocated spaces and landscaped grounds.",
+ summary:"A purpose-built brick office of around 20 years old on the Jessops Riverside development, a mile from M1 junction 34. Efficient floorplates wrap a central core, with raised floors, new air conditioning and a lift. It comes with 27 allocated spaces and landscaped grounds, with the option of a leaseback of part.",
  features:["27 allocated parking spaces","Passenger lift","New air conditioning","Full-access raised floors","Suspended ceilings, part LED","WCs on both floors, shower on ground","Recently renewed kitchen","Flood barriers and CCTV"],
  accom:[["Ground floor",5219,484.86],["First floor",5168,480.12]],
  rvList:[["9–12 Jessops Riverside (part ground)",55000],["Part first floor (Support Dogs Ltd)",29000],["Part first floor (Keyfund Investments Ltd)",43000]],
  location:"On the A6109 Brightside Lane, which links the M1 to Sheffield city centre and serves Meadowhall. Meadowhall and IKEA are within walking distance and buses run every seven minutes.",
  transport:[["Bus stops","0.09 mi"],["Meadowhall station & Supertram","0.75 mi"],["Darnall station","1.64 mi"],["M1 junction 34","1 mi"]],
- services:"Mains electricity, water and drainage are understood to be connected."}
+ services:"Mains electricity, water and drainage are understood to be connected."},
+{id:"5360",type:["Office","Retail"],tenure:"let",draw:"retail",
+ title:"Ground-floor showroom or offices with rear parking",
+ address:"15 High Street",area:"Rotherham town centre",town:"Rotherham",postcode:"S60 1PT",
+ rent:1000,rentNote:"Initial rent",sqft:854,m2:79.34,rv:13500,lease:"New lease",epc:[{label:"Premises",rating:99,band:"D"}],photos:8,
+ summary:"A prominent ground floor on High Street that works equally well as a professional office or a retail showroom. It has a reception, a meeting room and three private offices, with a kitchenette at the back opening onto two parking spaces.",
+ features:["Reception area","Meeting room plus three private offices","Two rear parking spaces","Kitchenette and WCs","Electric security shutter","Gas central heating","Glazed partitioning","Carpeted throughout"],
+ accom:[["Ground floor (net internal)",854,79.34]],
+ location:"On High Street in the town centre, next to the newly landscaped Snail Hill Pocket Park. Cafés, bars, restaurants and shops are all within a few minutes' walk.",
+ transport:[["Wellgate / Doncaster Gate bus stop","0.06 mi"],["Corporation St / Market St bus stop","0.07 mi"],["Rotherham Central station","0.23 mi"],["Meadowhall station","2.51 mi"]],
+ services:"Mains gas, electricity, water and drainage are understood to be connected."},
+{id:"745393",type:["Leisure"],tenure:"sale",draw:"land",
+ title:"Children's play centre in a converted church, sold as a going concern",
+ address:"Camelot Play Castle, The Old Church, Tenter Street, Thornhill",area:"Thornhill",town:"Rotherham",postcode:"S60 1LB",
+ price:350000,priceQual:"Offers in the region of",priceNote:"Freehold, goodwill, fixtures and fittings",sqft:6142,m2:570.61,rv:5400,rvNote:"Listed as hall and premises",tenureDetail:"Freehold",epc:null,epcNote:"Ask us for the EPC",
+ summary:"A former church converted into a children's play centre, trading for over 20 years and hosting around 800 private parties a year over the last three years. The sale includes the freehold, the goodwill, and the fixtures and fittings.",
+ features:["Going concern, trading 20+ years","Around 800 parties a year","Main play area and party room","Commercial kitchen","Outdoor play area and car park","Gas central heating","Rear offices could become a flat (STP)"],
+ accom:[["Ground floor",4000,371.61],["Attic",1500,139.36],["Rear office",509,47.29],["First-floor office",95,8.83],["First-floor shower room and WC",38,3.53]],
+ location:"On Tenter Street, just north of Rotherham town centre and within walking distance of it. Tenter Street turns off the A630, which leads to M1 junction 33.",
+ transport:[["Rotherham Central station","0.30 mi"],["Meadowhall South / Tinsley tram","2.12 mi"],["Meadowhall station","2.32 mi"]]},
+{id:"742968",type:["Industrial"],tenure:"let",draw:"industrial",
+ title:"Refurbished industrial units on a secure estate",
+ address:"Noah Industrial Park, Chesterwood, Chesterton Road, Eastwood",area:"Eastwood",town:"Rotherham",postcode:"S65 1TE",
+ rent:500,rentFrom:true,lease:"Flexible terms, FRI",sqft:500,sqftMax:10000,rv:null,available:"Available from 1 March 2026",epc:null,epcNote:"Ask us for the EPC",
+ summary:"Fully refurbished light industrial and business units on a self-contained, secure estate in Eastwood. Units range from around 500 to 10,000 sq ft, on flexible terms.",
+ features:["Fully refurbished","Units from 500 to 10,000 sq ft","Self-contained, secure estate","Flexible terms","Use class B2"],
+ location:"Chesterton Road, Eastwood, about a mile east of Rotherham town centre.",
+ transport:[["Rotherham Central station","1.13 mi"],["Meadowhall South / Tinsley tram","3.34 mi"],["Swinton station","3.42 mi"]]},
+{id:"736684",type:["Office"],tenure:"let",draw:"office",
+ title:"Second-floor offices in central Sheffield",
+ address:"Second Floor, Norfolk Chambers, Norfolk Row",area:"Sheffield city centre",town:"Sheffield",postcode:"",
+ rent:1417,lease:"New lease",sqft:1429,rv:null,
+ epc:[{label:"Floor",band:"D"}],
+ summary:"Second-floor offices with lift access in Norfolk Chambers, in a prime, high-profile position in Sheffield city centre. The floor offers a mix of open-plan and partitioned space.",
+ features:["Passenger lift","Open-plan and partitioned offices","Central heating","City-centre position","Use class E"],
+ location:"Norfolk Row runs off Fargate in the heart of Sheffield city centre, next to the Cathedral.",
+ transport:[["Cathedral tram stop","0.08 mi"],["Castle Square tram stop","0.16 mi"],["City Hall tram stop","0.17 mi"]]}
 ];
+var FEATURED=["754392","8153","787947"];
 
 var SERVICES=[
  ["Sales & lettings","We appraise the property, market it to the right occupiers, agree terms and see the deal through to legal completion.","M4 20h16M6 20V9l6-5 6 5v11M10 20v-6h4v6"],
@@ -435,12 +594,17 @@ var $=function(s,r){return (r||document).querySelector(s)};
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function gbp(n){return "£"+Math.round(n).toLocaleString("en-GB")}
 function n0(n){return Math.round(n).toLocaleString("en-GB")}
-function priceMain(p){return p.tenure==="sale"?gbp(p.price):gbp(p.rent)+" pcm"}
+function priceMain(p){return p.tenure==="sale"?gbp(p.price):(p.rentFrom?"From ":"")+gbp(p.rent)+" pcm"}
+function pa(p){return p.rentPa||p.rent*12}
+function psf(p){return p.sqft&&!p.sqftMax?(p.tenure==="sale"?gbp(p.price/p.sqft)+"/sq ft":gbp(pa(p)/p.sqft)+"/sq ft pa"):""}
 function priceSub(p){
-  if(p.tenure==="sale") return (p.priceQual||"")+" · "+gbp(p.price/p.sqft)+"/sq ft";
-  return "+ VAT · "+gbp(p.rent*12)+" pa · "+gbp(p.rent*12/p.sqft)+"/sq ft";
+  var bits=p.tenure==="sale"?[p.priceQual||""]:["+ VAT",gbp(pa(p))+" pa"];
+  if(psf(p))bits.push(psf(p).replace(" pa",""));
+  return bits.filter(Boolean).join(" · ");
 }
-function annual(p){return p.tenure==="sale"?p.price:p.rent*12}
+function annual(p){return p.tenure==="sale"?p.price:pa(p)}
+function sizeMain(p){return p.sqft?(p.sqftMax?n0(p.sqft)+"–"+n0(p.sqftMax):n0(p.sqft))+" sq ft":"Size on request"}
+function sizeM2(p){if(!p.sqft)return "Ask us";var m=function(x){return (x*0.092903)};return p.sqftMax?n0(m(p.sqft))+"–"+n0(m(p.sqftMax))+" m²":(p.m2||m(p.sqft)).toFixed(1)+" m²"}
 var store={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 var shortlist=store.get("cpr-shortlist",[]);
 function isSaved(id){return shortlist.indexOf(id)>-1}
@@ -448,7 +612,7 @@ function toggleSave(id){var i=shortlist.indexOf(id);if(i>-1)shortlist.splice(i,1
 function updateCount(){$("#slCount").textContent=shortlist.length}
 function toast(msg){var t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.textContent=msg;document.body.appendChild(t);setTimeout(function(){t.remove()},2200)}
 function drawUse(k){return '<svg class="draw" viewBox="0 0 120 80" aria-hidden="true"><use href="#d-'+k+'"/></svg>'}
-function boardTag(p){return '<span class="boardtag'+(p.tenure==="let"?" let":"")+'">'+(p.tenure==="let"?"To let":"For sale")+'</span>'}
+function boardTag(p){return '<span class="boardtag'+(p.tenure==="let"?" let":"")+(p.status?" done-tag":"")+'">'+(p.status||(p.tenure==="let"?"To let":"For sale"))+'</span>'}
 function heartBtn(p){var s=isSaved(p.id);return '<button class="heart" data-save="'+p.id+'" aria-pressed="'+s+'" aria-label="'+(s?"Remove from":"Add to")+' shortlist"><svg><use href="#i-heart"/></svg></button>'}
 
 function card(p){
@@ -458,7 +622,7 @@ function card(p){
    '<h3><a href="#p-'+p.id+'">'+esc(p.title)+'</a></h3>'+
    '<p class="card-addr">'+esc(p.address)+', '+esc(p.town)+' '+p.postcode+'</p>'+
    '<div class="card-stats"><div class="price">'+priceMain(p)+'<small>'+esc(priceSub(p))+'</small></div>'+
-   '<div class="size">'+n0(p.sqft)+' sq ft<small>'+p.m2.toFixed(1)+' m²</small></div></div></div></article>';
+   '<div class="size">'+sizeMain(p)+'<small>'+sizeM2(p)+'</small></div></div></div></article>';
 }
 
 /* ---------- filters ---------- */
@@ -467,7 +631,7 @@ var SIZE={any:[0,1e9],s:[0,1000],m:[1000,5000],l:[5000,1e9]};
 function match(p,f){
   if(f.tenure!=="any"&&p.tenure!==f.tenure)return false;
   if(f.types.length&&!p.type.some(function(t){return f.types.indexOf(t)>-1}))return false;
-  var r=SIZE[f.size];if(p.sqft<r[0]||p.sqft>=r[1])return false;
+  var r=SIZE[f.size];if(f.size!=="any"){if(!p.sqft)return false;var hi=p.sqftMax||p.sqft;if(hi<r[0]||p.sqft>=r[1])return false}
   if(f.area!=="any"&&p.area!==f.area)return false;
   if(f.saved&&!isSaved(p.id))return false;
   if(f.q){var hay=(p.title+" "+p.address+" "+p.area+" "+p.town+" "+p.postcode+" "+p.type.join(" ")+" "+p.features.join(" ")).toLowerCase();
@@ -478,16 +642,16 @@ function results(){
   var r=PROPS.filter(function(p){return match(p,F)});
   var s=F.sort;
   r.sort(function(a,b){
-    if(s==="size-asc")return a.sqft-b.sqft; if(s==="size-desc")return b.sqft-a.sqft;
+    if(s==="size-asc")return (a.sqft||1e9)-(b.sqft||1e9); if(s==="size-desc")return (b.sqft||0)-(a.sqft||0);
     if(s==="price-asc")return annual(a)-annual(b); if(s==="price-desc")return annual(b)-annual(a);
-    return PROPS.indexOf(a)-PROPS.indexOf(b);});
+    return (a.status?1:0)-(b.status?1:0)||PROPS.indexOf(a)-PROPS.indexOf(b);});
   return r;
 }
 function countFor(fn){return PROPS.filter(fn).length}
 
 /* ---------- views ---------- */
 function vHome(){
-  var featured=PROPS.slice(0,3);
+  var featured=FEATURED.map(function(id){return PROPS.filter(function(p){return p.id===id})[0]});
   return '<section class="hero"><div class="wrap hero-grid"><div>'+
    '<p class="eyebrow" style="color:var(--hot)">Rotherham &amp; South Yorkshire</p>'+
    '<h1 style="margin-top:14px">Find space for your <em>business</em> to work</h1>'+
@@ -498,15 +662,15 @@ function vHome(){
      '<input type="radio" name="t" id="t-any" value="any" checked><label for="t-any">All</label>'+
      '<input type="radio" name="t" id="t-let" value="let"><label for="t-let">To let</label>'+
      '<input type="radio" name="t" id="t-sale" value="sale"><label for="t-sale">For sale</label></div>'+
-   '<div class="row2"><label class="field"><span>Property type</span><select id="hs-type"><option value="">Any type</option><option>Office</option><option>Retail</option><option>Industrial</option></select></label>'+
+   '<div class="row2"><label class="field"><span>Property type</span><select id="hs-type"><option value="">Any type</option><option>Office</option><option>Retail</option><option>Industrial</option><option>Leisure</option></select></label>'+
    '<label class="field"><span>Size</span><select id="hs-size"><option value="any">Any size</option><option value="s">Under 1,000 sq ft</option><option value="m">1,000–5,000 sq ft</option><option value="l">5,000 sq ft +</option></select></label></div>'+
    '<label class="field"><span>Location or keyword</span><input id="hs-q" type="search" placeholder="e.g. High Street, Parkgate, S60, parking"></label>'+
    '<button class="btn btn-board" type="submit">Show '+PROPS.length+' properties</button></form></div></section>'+
 
    '<section class="band" style="padding-block:40px 0"><div class="wrap"><div class="sectors">'+
-   [["Office","office","Suites, floors and whole buildings"],["Retail","retail","Shops, showrooms and salons"],["Industrial","industrial","Workshops, units and warehouses"],["Land","land","Development land and leisure sites"]].map(function(s){
+   [["Office","office","Suites, floors and whole buildings"],["Retail","retail","Shops, showrooms and salons"],["Industrial","industrial","Workshops, units and trade counters"],["Leisure","land","Leisure, land and going concerns"]].map(function(s){
      var c=countFor(function(p){return p.type.indexOf(s[0])>-1});
-     return '<a class="sector" href="#properties" '+(s[0]==="Land"?'data-topic="requirement" data-goto="contact"':'data-type="'+s[0]+'"')+'><svg viewBox="0 0 120 80"><use href="#d-'+s[1]+'"/></svg><b>'+(s[0]==="Office"?"Offices":s[0]==="Land"?"Land &amp; leisure":s[0])+'</b><span>'+s[2]+(s[0]==="Land"?" · Ask us":" · "+c+" available")+'</span></a>'}).join("")+
+     return '<a class="sector" href="#properties" '+'data-type="'+s[0]+'"'+'><svg viewBox="0 0 120 80"><use href="#d-'+s[1]+'"/></svg><b>'+(s[0]==="Office"?"Offices":s[0]==="Leisure"?"Leisure &amp; land":s[0])+'</b><span>'+s[2]+" · "+c+" listed"+'</span></a>'}).join("")+
    '</div></div></section>'+
 
    '<section class="band"><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Available now</p><h2 style="margin-top:8px">Latest listings</h2></div><a class="btn btn-ghost" href="#properties">View all properties</a></div>'+
@@ -530,7 +694,7 @@ function vHome(){
 function svc(s){return '<div class="svc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+s[2]+'"/></svg><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p></div>'}
 
 function vList(){
-  var areas=[];PROPS.forEach(function(p){if(areas.indexOf(p.area)<0)areas.push(p.area)});
+  var areas=[];PROPS.forEach(function(p){if(areas.indexOf(p.area)<0)areas.push(p.area)});areas.sort();
   function tc(t){return countFor(function(p){return p.type.indexOf(t)>-1})}
   return '<section class="page-head"><div class="wrap"><p class="crumbs"><a href="#home">Home</a> / Properties</p><h1>Commercial property</h1><p>Every property we are currently marketing in Rotherham and South Yorkshire. Filter by type, tenure and size, and save the ones you like to your shortlist.</p></div></section>'+
   '<div class="wrap list-layout">'+
@@ -538,7 +702,7 @@ function vList(){
    '<div class="field"><span>Search</span><input id="f-q" type="search" placeholder="Street, area, postcode…" value="'+esc(F.q)+'"></div>'+
    '<fieldset><legend>Sale or let</legend><div class="seg">'+
     ["any","let","sale"].map(function(v){return '<input type="radio" name="ft" id="ft-'+v+'" value="'+v+'"'+(F.tenure===v?" checked":"")+'><label for="ft-'+v+'">'+({any:"All",let:"To let",sale:"For sale"})[v]+'</label>'}).join("")+'</div></fieldset>'+
-   '<fieldset><legend>Property type</legend>'+["Office","Retail","Industrial"].map(function(t){return '<label class="chk"><input type="checkbox" name="ftype" value="'+t+'"'+(F.types.indexOf(t)>-1?" checked":"")+'> '+(t==="Office"?"Offices":t)+'<span class="ct">'+tc(t)+'</span></label>'}).join("")+'</fieldset>'+
+   '<fieldset><legend>Property type</legend>'+["Office","Retail","Industrial","Leisure"].map(function(t){return '<label class="chk"><input type="checkbox" name="ftype" value="'+t+'"'+(F.types.indexOf(t)>-1?" checked":"")+'> '+(t==="Office"?"Offices":t)+'<span class="ct">'+tc(t)+'</span></label>'}).join("")+'</fieldset>'+
    '<label class="field"><span>Size</span><select id="f-size"><option value="any">Any size</option><option value="s">Under 1,000 sq ft</option><option value="m">1,000–5,000 sq ft</option><option value="l">5,000 sq ft +</option></select></label>'+
    '<label class="field"><span>Area</span><select id="f-area"><option value="any">All areas</option>'+areas.map(function(a){return '<option>'+esc(a)+'</option>'}).join("")+'</select></label>'+
    '<label class="chk"><input type="checkbox" id="f-saved"'+(F.saved?" checked":"")+'> Shortlisted only</label>'+
@@ -592,34 +756,34 @@ function epcBlock(p){
     var bands=e.domestic?EPC_BANDS.slice(1):EPC_BANDS;
     return '<div><p class="flabel" style="margin-bottom:8px">'+esc(e.label)+(e.domestic?" (domestic)":"")+'</p><div class="epc">'+bands.map(function(b,i){
       var w=34+i*8;var on=b[0]===e.band;
-      return '<div class="epc-row"><div class="epc-bar" style="width:'+w+'%;background:'+b[1]+';color:'+(b[0]==="D"?"#141B1A":"#fff")+';opacity:'+(on?1:.35)+'">'+b[0]+'</div>'+(on?'<span class="epc-mark">'+e.rating+' · Band '+e.band+'</span>':'')+'</div>'}).join("")+'</div></div>'}).join("")+'</div>';
+      return '<div class="epc-row"><div class="epc-bar" style="width:'+w+'%;background:'+b[1]+';color:'+(b[0]==="D"?"#141B1A":"#fff")+';opacity:'+(on?1:.35)+'">'+b[0]+'</div>'+(on?'<span class="epc-mark">'+(e.rating?e.rating+' · ':'')+'Band '+e.band+'</span>':'')+'</div>'}).join("")+'</div></div>'}).join("")+'</div>';
 }
 function vDetail(p){
   var sim=PROPS.filter(function(x){return x.id!==p.id&&(x.tenure===p.tenure||x.type.some(function(t){return p.type.indexOf(t)>-1}))}).slice(0,3);
-  var accTotal=p.accom.reduce(function(a,r){return a+r[1]},0), accM=p.accom.reduce(function(a,r){return a+r[2]},0);
+  var acc=p.accom||[], accTotal=acc.reduce(function(a,r){return a+r[1]},0), accM=acc.reduce(function(a,r){return a+r[2]},0);
   var mapQ=encodeURIComponent(p.address+", "+p.town+" "+p.postcode);
   return '<section class="page-head" style="padding-block:20px"><div class="wrap"><p class="crumbs" style="margin:0"><a href="#home">Home</a> / <a href="#properties">Properties</a> / <span class="num">Ref '+p.id+'</span></p></div></section>'+
   '<div class="wrap detail"><div style="min-width:0">'+
    '<div class="plate">'+boardTag(p)+drawUse(p.draw)+'</div>'+
-   '<div class="thumbs" aria-label="Photo gallery">'+Array.from({length:Math.min(p.photos,6)},function(_,i){return '<div>'+(i+1)+'/'+p.photos+'</div>'}).join("")+'</div>'+
-   '<div class="d-title"><span class="card-type">'+p.type.join(" · ")+' · '+(p.tenure==="let"?"To let":"For sale")+' · Ref '+p.id+'</span><h1>'+esc(p.title)+'</h1><p class="addr">'+esc(p.address)+', '+esc(p.town)+' <span class="num">'+p.postcode+'</span></p></div>'+
+   (p.photos?'<div class="thumbs" aria-label="Photo gallery">'+Array.from({length:Math.min(p.photos,6)},function(_,i){return '<div>'+(i+1)+'/'+p.photos+'</div>'}).join("")+'</div>':'')+
+   '<div class="d-title"><span class="card-type">'+p.type.join(" · ")+' · '+(p.status||(p.tenure==="let"?"To let":"For sale"))+' · Ref '+p.id+'</span><h1>'+esc(p.title)+'</h1><p class="addr">'+esc(p.address)+', '+esc(p.town)+' <span class="num">'+p.postcode+'</span></p></div>'+
    '<div class="keyfacts">'+
-    '<div class="kf"><span class="eyebrow">'+(p.tenure==="let"?"Rent":"Price")+'</span><b>'+priceMain(p)+'</b><small>'+esc(p.tenure==="let"?"+ VAT · "+gbp(p.rent*12)+" pa":(p.priceQual||""))+'</small></div>'+
-    '<div class="kf"><span class="eyebrow">Size</span><b>'+n0(p.sqft)+' sq ft</b><small>'+p.m2.toFixed(2)+' m²</small></div>'+
-    '<div class="kf"><span class="eyebrow">'+(p.tenure==="let"?"Terms":"Tenure")+'</span><b>'+esc(p.tenure==="let"?p.lease:p.tenureDetail)+'</b><small>'+(p.tenure==="let"?gbp(p.rent*12/p.sqft)+"/sq ft pa":gbp(p.price/p.sqft)+"/sq ft")+'</small></div>'+
-    '<div class="kf"><span class="eyebrow">Rateable value</span><b>'+(p.rv?gbp(p.rv):"Multiple")+'</b><small>'+esc(p.rvNote||"VOA assessment")+'</small></div>'+
+    '<div class="kf"><span class="eyebrow">'+(p.tenure==="let"?"Rent":"Price")+'</span><b>'+priceMain(p)+'</b><small>'+esc(p.tenure==="let"?"+ VAT · "+gbp(pa(p))+" pa":(p.priceQual||""))+'</small></div>'+
+    '<div class="kf"><span class="eyebrow">Size</span><b>'+sizeMain(p)+'</b><small>'+sizeM2(p)+'</small></div>'+
+    '<div class="kf"><span class="eyebrow">'+(p.tenure==="let"?"Terms":"Tenure")+'</span><b>'+esc(p.tenure==="let"?p.lease:p.tenureDetail)+'</b><small>'+(psf(p)||esc(p.available||""))+'</small></div>'+
+    '<div class="kf"><span class="eyebrow">Rateable value</span><b>'+(p.rv?gbp(p.rv):p.rvList?"Multiple":"Ask us")+'</b><small>'+esc(p.rvNote||(p.rv?"VOA assessment":"Check with the VOA"))+'</small></div>'+
    '</div>'+
-   '<div class="d-sec"><h2>About this property</h2><p>'+esc(p.summary)+'</p>'+(p.rentNote?'<p><strong style="color:var(--ink)">Rent:</strong> '+esc(p.rentNote)+'.</p>':'')+'</div>'+
+   '<div class="d-sec"><h2>About this property</h2><p>'+esc(p.summary)+'</p>'+(p.rentNote?'<p><strong style="color:var(--ink)">Rent:</strong> '+esc(p.rentNote)+'.</p>':'')+(p.priceNote?'<p><strong style="color:var(--ink)">Price includes:</strong> '+esc(p.priceNote)+'.</p>':'')+(p.serviceCharge?'<p><strong style="color:var(--ink)">Service charge:</strong> '+esc(p.serviceCharge)+'.</p>':'')+(p.available?'<p><strong style="color:var(--ink)">Availability:</strong> '+esc(p.available)+'.</p>':'')+'</div>'+
    '<div class="d-sec"><h2>Key features</h2><ul class="feat">'+p.features.map(function(f){return '<li>'+esc(f)+'</li>'}).join("")+'</ul></div>'+
-   '<div class="d-sec"><h2>Accommodation</h2><div class="tbl-wrap"><table><thead><tr><th>Area</th><th class="n">sq ft</th><th class="n">m²</th></tr></thead><tbody>'+
-     p.accom.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td class="n">'+n0(r[1])+'</td><td class="n">'+r[2].toFixed(2)+'</td></tr>'}).join("")+'</tbody>'+
-     (p.accom.length>1?'<tfoot><tr><td>Total of rooms listed</td><td class="n">'+n0(accTotal)+'</td><td class="n">'+accM.toFixed(2)+'</td></tr></tfoot>':'')+'</table></div>'+
-     (p.accomNote?'<p class="small-print" style="font-size:14px">'+esc(p.accomNote)+'</p>':'')+'</div>'+
+   (acc.length?'<div class="d-sec"><h2>Accommodation</h2><div class="tbl-wrap"><table><thead><tr><th>Area</th><th class="n">sq ft</th><th class="n">m²</th></tr></thead><tbody>'+
+     acc.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td class="n">'+n0(r[1])+'</td><td class="n">'+r[2].toFixed(2)+'</td></tr>'}).join("")+'</tbody>'+
+     (acc.length>1?'<tfoot><tr><td>Total of rooms listed</td><td class="n">'+n0(accTotal)+'</td><td class="n">'+accM.toFixed(2)+'</td></tr></tfoot>':'')+'</table></div>'+
+     (p.accomNote?'<p class="small-print" style="font-size:14px">'+esc(p.accomNote)+'</p>':'')+'</div>':'')+
    (p.rvList?'<div class="d-sec"><h2>Business rates</h2><div class="tbl-wrap"><table><thead><tr><th>VOA assessment</th><th class="n">Rateable value</th></tr></thead><tbody>'+p.rvList.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td class="n">'+gbp(r[1])+'</td></tr>'}).join("")+'</tbody></table></div><p class="small-print">Rateable value is not the rates payable. Check with the local billing authority.</p></div>':'')+
    '<div class="d-sec"><h2>Energy performance</h2>'+epcBlock(p)+'</div>'+
    '<div class="d-sec"><h2>Location</h2><p>'+esc(p.location)+'</p><div class="transport">'+p.transport.map(function(t){return '<div class="tp"><span>'+esc(t[0])+'</span><span>'+esc(t[1])+'</span></div>'}).join("")+'</div>'+
     '<p><a href="https://www.google.com/maps/search/?api=1&query='+mapQ+'" target="_blank" rel="noopener">Open in Google Maps ↗</a></p></div>'+
-   '<div class="d-sec"><h2>The small print</h2><div class="small-print"><p><b>Services.</b> '+esc(p.services)+' None have been tested by the agent; please check suitability and capacity before committing.</p><p><b>VAT.</b> All figures are quoted exclusive of VAT, which may apply.</p><p><b>Identity checks.</b> Under anti-money-laundering rules, buyers and tenants must provide two forms of ID.</p><p><b>Fixtures and fittings.</b> No warranty is given about working order or suitability.</p></div></div>'+
+   '<div class="d-sec"><h2>The small print</h2><div class="small-print"><p><b>Services.</b> '+esc(p.services||"Ask us which mains services are connected.")+' None have been tested by the agent; please check suitability and capacity before committing.</p><p><b>VAT.</b> All figures are quoted exclusive of VAT, which may apply.</p><p><b>Identity checks.</b> Under anti-money-laundering rules, buyers and tenants must provide two forms of ID.</p><p><b>Fixtures and fittings.</b> No warranty is given about working order or suitability.</p></div></div>'+
   '</div>'+
   '<aside class="aside"><form class="enq" id="enq" aria-labelledby="enqH">'+
    '<div class="agent"><span class="logo-mark">CPR</span><div><b>Sole agents</b>Commercial Property Rotherham</div></div>'+
@@ -671,8 +835,8 @@ function vContact(){
    '<div class="row2"><label class="field"><span>Phone</span><input id="c-phone" type="tel" autocomplete="tel"></label><label class="field"><span>Email</span><input id="c-email" type="email" required autocomplete="email"></label></div>'+
    '<label class="field"><span>Message</span><textarea id="c-msg" placeholder="The property address, what you need, and the best time to call"></textarea></label>'+
    '<button class="btn btn-board" type="submit">Send message</button></form>'+
-  '<div style="display:grid;gap:16px"><div class="mapcard"><p class="eyebrow" style="color:var(--hot)">Our office</p><address>Suite 7, Riverside Business Exchange<br>1 Phoenix Riverside, Sheffield Road<br>Rotherham S60 1FL</address>'+
-   '<a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent("Riverside Business Exchange, Sheffield Road, Rotherham S60 1FL")+'" target="_blank" rel="noopener">Get directions ↗</a></div>'+
+  '<div style="display:grid;gap:16px"><div class="mapcard"><p class="eyebrow" style="color:var(--hot)">Our office</p><address>Suite 1, Unit 3, Bessemer Business Park<br>Bessemer Way<br>Rotherham S60 1EN</address>'+
+   '<a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent("Bessemer Business Park, Bessemer Way, Rotherham S60 1EN")+'" target="_blank" rel="noopener">Get directions ↗</a></div>'+
    '<div class="panel"><div class="copyline" style="border-top:0"><span>Phone</span><span class="v">'+PHONE+'</span><button type="button" class="copy" data-copy="'+PHONE+'">Copy</button></div>'+
    '<div class="copyline"><span>Email</span><span class="v">'+EMAIL+'</span><button type="button" class="copy" data-copy="'+EMAIL+'">Copy</button></div>'+
    '</div></div></div>';
